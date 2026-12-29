@@ -1,0 +1,87 @@
+/* index.html loads these overrides after style.css. main.js toggles drawer and collapsed. */
+@media(min-width:801px) {
+  .collapsed { --rail:76px }
+  .collapsed nav span,.collapsed nav small { display:none }
+  .collapsed .brand { font-size:0; gap:0; margin:auto; margin-block:0 }
+  .collapsed nav button,.collapsed nav a { justify-content:center }
+}
+@media(max-width:1180px) {
+  :root { --rail:193px; --gap:14px; --pad:16px }
+  .metric { gap:10px }
+  .tile { width:36px; height:36px }
+  .charts { grid-template-columns:1.25fr 1fr }
+  .lower { grid-template-columns:1.45fr 1fr }
+  .compact td,.compact th { padding-inline:7px }
+  .compact td:first-child,.compact th:first-child { padding-left:14px }
+  .compact td:first-child { width:40% }
+  .card-head { gap:6px }
+  .card-head a { flex:none }
+}
+@media(max-width:1030px) {
+  .charts,.lower { grid-template-columns:minmax(0,1fr) }
+  .metric { flex-direction:column; align-items:start }
+  .distribution { justify-content:center }
+  .lower .compact td:first-child { width:50% }
+  .queues { grid-template-columns:1fr }
+}
+@media(max-width:800px) {
+  .workspace { margin:0 }
+  .sidebar { width:228px; transform:translateX(-100%) }
+  .drawer .sidebar { transform:none }
+  .drawer .backdrop { display:block; position:fixed; inset:0; width:100%; height:100%; background:#000a; z-index:4; border:0 }
+  .drawer { overflow:hidden }
+  .metric { flex-direction:row; align-items:center }
+  .metrics { grid-template-columns:repeat(2,1fr) }
+  header { height:58px }
+  .heading { margin-bottom:20px }
+  main { padding:20px 4% 38px }
+  .crumb,.divider { display:none }
+  #filters select { flex:1; max-width:100% }
+  #filters .field { flex-basis:100% }
+}
+@media(max-width:640px) {
+  :root { --gap:12px; --pad:15px }
+  h1 { font-size:23px }
+  .heading p,.user b,.user svg { display:none }
+  .heading .primary { padding:7px 10px; gap:4px; font-size:12px }
+  .metric { padding:13px; gap:10px }
+  .metric p { font-size:12px }
+  .metric strong { font-size:22px }
+  .metric .tile { width:31px; height:31px; border-radius:9px }
+  .tile svg { width:17px; height:17px }
+  .line { height:164px }
+  .ring { width:min(43%,135px) }
+  .ring strong { font-size:22px }
+  .ring small { font-size:10px }
+  .distribution { gap:5% }
+  .card-head h2,h2 { font-size:15px }
+  .card-head select { font-size:11px }
+  .lower .table-wrap { margin-top:8px }
+  table,tbody { display:block }
+  thead { display:none }
+  tbody tr { display:grid; grid-template-columns:1fr auto; align-items:center; padding:12px 15px; gap:7px; border-bottom:1px solid var(--line) }
+  tbody tr:last-child { border:0 }
+  tbody tr td,.compact tbody tr td,.compact tbody tr td:first-child,tbody tr td:first-child,tbody tr td:last-child { border:0; padding:0; width:auto; font-size:12px }
+  .lower .compact td:first-child { width:auto }
+  td:nth-child(2) { text-align:right }
+  .actions { gap:3px }
+  .actions button { width:29px }
+  footer span { width:100% }
+  #filters select { min-width:42% }
+  .form-grid { grid-template-columns:1fr }
+  dialog { padding:0 16px }
+  dialog input,dialog textarea,dialog select { font-size:16px }
+  dialog footer { gap:5px }
+  dialog footer button { padding:7px 10px }
+  #toast { width:max-content; max-width:90% }
+}
+@media(max-width:375px) {
+  .metric .tile { display:none }
+  .card-head { flex-wrap:wrap }
+  .actions { gap:0 }
+  .actions button { width:26px }
+  .legend { min-width:117px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+}

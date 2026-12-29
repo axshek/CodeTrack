@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Express serves this account form. auth.js submits it and opens the tracker on success. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/vendor/lucide.js"></script>
+  <title>Create your account · CodeTrack</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <script type="module" src="/js/auth.js"></script>
+</head>
+<body class="auth">
+  <aside class="showcase">
+    <a class="brand" href="/" aria-label="CodeTrack home"><span><i data-lucide="code-xml"></i></span>CodeTrack</a>
+    <div class="pitch">
+      <img src="/stack.svg" alt="" width="530" height="360">
+      <h2>Make every solve count.</h2>
+      <p>Track DSA problems, plan revisions and see your progress grow with every session.</p>
+    </div>
+  </aside>
+  <main>
+    <form id="account" data-action="register">
+      <a class="brand" href="/" aria-label="CodeTrack home"><span><i data-lucide="code-xml"></i></span>CodeTrack</a>
+      <h1>Create your account</h1>
+      <p>Start tracking your DSA practice with CodeTrack.</p>
+      <label>Full name<span class="field"><i data-lucide="user"></i><input name="name" autocomplete="name" required maxlength="60" placeholder="Alex Morgan"></span></label>
+      <label>Email address<span class="field"><i data-lucide="mail"></i><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></span></label>
+      <label for="password">Password</label>
+      <div class="field"><i data-lucide="lock-keyhole"></i>
+        <input id="password" name="password" required type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters">
+        <button type="button" id="reveal" class="icon" aria-label="Show password"><i data-lucide="eye"></i></button>
+      </div>
+      <div id="message" role="alert"></div>
+      <button class="primary" type="submit">Create account<i data-lucide="arrow-right"></i></button>
+      <p class="switch">Already have an account? <a href="/login.html">Sign in</a></p>
+    </form>
+  </main>
+</body>
+</html>

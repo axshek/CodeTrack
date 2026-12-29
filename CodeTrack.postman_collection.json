@@ -1,0 +1,494 @@
+{
+  "info": {
+    "name": "CodeTrack • Local API",
+    "description": "Run in order on a local server. Registration generates a fresh test account. The final requests delete the created problem and clear the cookie. The test account remains.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "problemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "today",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sam Dev\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('email', 'sam-' + Date.now() + '@example.com');",
+              "pm.collectionVariables.set('password', pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/auth/profile"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create a problem",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/problems",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Two Sum\",\n  \"topic\": \"Arrays\",\n  \"difficulty\": \"Easy\",\n  \"platform\": \"LeetCode\",\n  \"problemLink\": \"https://leetcode.com/problems/two-sum/\",\n  \"bookmarked\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });",
+              "if (pm.response.code === 201) pm.collectionVariables.set('problemId', pm.response.json().data._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List and filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/problems?difficulty=Easy&topic=Arrays&status=Unsolved&bookmarked=true&search=Two&sort=newest&page=1&limit=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read one",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/problems/{{problemId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Solve",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/problems/{{problemId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Solved\",\n  \"notes\": \"Store the complement in a map.\",\n  \"timeComplexity\": \"O(n)\",\n  \"spaceComplexity\": \"O(n)\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schedule revision",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/problems/{{problemId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Revision\",\n  \"revisionDate\": \"{{today}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('today', new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/stats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard activity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/activity"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard topics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/topics"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard revisions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/revisions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complete revision",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/problems/{{problemId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Solved\",\n  \"revisionDate\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete created problem",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          }
+        ],
+        "url": "{{baseUrl}}/problems/{{problemId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CodeTrack",
+            "value": "1"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/logout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.expect(pm.response.json()).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

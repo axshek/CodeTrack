@@ -1,0 +1,23 @@
+<!-- Decorative illustration shared by the account pages. Gradients and paths scale with the layout. -->
+<svg viewBox="0 0 530 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#7435ff" stop-opacity=".55"/><stop offset="1" stop-color="#5822cf" stop-opacity="0"/></radialGradient>
+    <linearGradient id="face" x2=".8" y2="1"><stop stop-color="#a27aff"/><stop offset="1" stop-color="#6025db"/></linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#9462ff" stop-opacity=".42"/><stop offset="1" stop-color="#2a1360" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="side"><stop stop-color="#7442ff"/><stop offset=".46" stop-color="#47209a"/><stop offset=".5" stop-color="#ac87ff"/><stop offset=".54" stop-color="#7130f5"/><stop offset="1" stop-color="#43218d"/></linearGradient>
+    <path id="tile" d="M250 54Q265 46 280 54L401 118Q416 126 401 134L280 198Q265 206 250 198L129 134Q114 126 129 118Z"/>
+    <path id="edge" d="M121.5 126V139Q121.5 144 129 148L250 212Q265 220 280 212L401 148Q408.5 144 408.5 139V126L265 196Z"/>
+    <g id="layer" stroke="#9266ff"><use href="#edge" fill="url(#side)" opacity=".45"/><use href="#tile" fill="url(#glass)"/></g>
+    <g id="wire" stroke="#6742ae"><path d="M0 90l89 47 48-25m-137 148 94-50v-27l56-30M40 315l124-66h42M188 10v64m-95-34v48l63 33"/><g fill="#ba9aff"><circle cx="89" cy="137" r="3"/><circle cx="94" cy="210" r="4"/><circle cx="164" cy="249" r="3"/><circle cx="93" cy="88" r="3"/></g></g>
+  </defs>
+  <ellipse cx="265" cy="176" rx="259" ry="180" fill="url(#glow)"/>
+  <g opacity=".64"><use href="#wire"/><use href="#wire" transform="translate(530) scale(-1 1)"/></g>
+  <use href="#layer" y="104"/><use href="#layer" y="52"/>
+  <g stroke="#b69aff" stroke-dasharray="3 5"><path d="M122 126v106m286-106v106M265 199v108"/></g>
+  <use href="#edge" fill="url(#side)" stroke="#9d7bff"/>
+  <use href="#tile" fill="url(#face)" stroke="#c5afff" stroke-width="2"/>
+  <g transform="translate(265 126) scale(1 .57) rotate(-28)" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-30-26l-28 26 28 26M30-26 58 0 30 26M12-42l-24 84"/>
+  </g>
+  <path stroke="#d7cbff" stroke-width="2" d="M163 57h16m-8-8v16m202 207h16m-8-8v16M422 67h12m-6-6v12M65 180h10m-5-5v10"/>
+</svg>

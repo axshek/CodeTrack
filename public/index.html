@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Express serves the shared dashboard shell. main.js switches views, and problems.js
+     reuses the native dialogs for CRUD so keyboard focus stays inside the active form. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/vendor/lucide.js"></script>
+  <title>CodeTrack</title>
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script defer src="/vendor/chart.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <button class="backdrop" aria-label="Close navigation" data-action="menu"></button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="CodeTrack home"><span><i data-lucide="code-xml"></i></span>CodeTrack</a>
+    <nav aria-label="Workspace">
+      <small>Workspace</small>
+      <a href="#dashboard" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+      <a href="#problems" title="All Problems"><i data-lucide="list-checks"></i><span>All Problems</span></a>
+      <a href="#bookmarks" title="Bookmarks"><i data-lucide="bookmark"></i><span>Bookmarks</span></a>
+      <a href="#revision" title="Revision"><i data-lucide="calendar-clock"></i><span>Revision</span></a>
+      <a href="#analytics" title="Analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics</span></a>
+    </nav>
+    <nav aria-label="Account">
+      <small>Account</small>
+      <a href="#profile" title="Profile"><i data-lucide="user-round"></i><span>Profile</span></a>
+      <button data-action="logout" title="Logout"><i data-lucide="log-out"></i><span>Logout</span></button>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header>
+      <button class="icon" aria-label="Toggle sidebar" aria-controls="sidebar" data-action="menu"><i data-lucide="panel-left"></i></button>
+      <span class="divider"></span><span class="crumb">Workspace <i data-lucide="chevron-right"></i></span><b id="section">Dashboard</b>
+      <a class="user" href="#profile"><span id="avatar"></span><b id="username"></b><i data-lucide="chevron-down"></i></a>
+    </header>
+    <main>
+      <div class="heading"><div><h1 id="title">Dashboard</h1><p id="subtitle"></p></div>
+        <button class="primary" data-action="add"><i data-lucide="plus"></i>Add Problem</button>
+      </div>
+      <div id="view" aria-live="polite"><div class="skeleton"></div></div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="problem-form">
+      <div class="dialog-head"><h2 id="editor-title">Add Problem</h2><button type="button" data-action="close" class="icon" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <div class="form-grid">
+        <label class="wide">Problem title<input name="title" placeholder="e.g. Two Sum" required maxlength="150" autofocus></label>
+        <label>Topic<select name="topic" required></select></label>
+        <label>Subtopic<input name="subtopic" maxlength="100" placeholder="e.g. Hashing"></label>
+        <label>Difficulty<select name="difficulty"></select></label>
+        <label>Platform<select name="platform"></select></label>
+        <label>Status<select name="status"></select></label>
+        <label>Revision date (IST)<input name="revisionDate" type="date"></label>
+        <label class="wide">Problem link<input type="url" name="problemLink" maxlength="2048" placeholder="https://…"></label>
+        <label class="wide">Description<textarea name="description" maxlength="5000" rows="2"></textarea></label>
+        <label>Time complexity<input name="timeComplexity" maxlength="100" placeholder="O(n)"></label>
+        <label>Space complexity<input name="spaceComplexity" maxlength="100" placeholder="O(1)"></label>
+        <label class="wide">Solution link<input type="url" name="solutionLink" maxlength="2048" placeholder="https://…"></label>
+        <label class="wide">Personal notes<textarea name="notes" rows="3" maxlength="10000" placeholder="Approach, edge cases, things to remember…"></textarea></label>
+        <label class="check wide"><input type="checkbox" name="bookmarked">Bookmark this problem</label>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <footer><button type="button" data-action="close">Cancel</button><button class="primary" type="submit">Save problem</button></footer>
+    </form>
+  </dialog>
+  <dialog id="popup" aria-labelledby="popup-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
